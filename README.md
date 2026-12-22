@@ -1,6 +1,10 @@
 # Phish Detector
 
+[![Tests](https://github.com/aegisecc/phishing-detector/actions/workflows/ci.yml/badge.svg)](https://github.com/aegisecc/phishing-detector/actions/workflows/ci.yml)
+
 A phishing URL detection system with three parts: an ML pipeline (scikit-learn Random Forest and XGBoost), a Flask REST API, and a Manifest V3 Chrome/Edge extension ("Phish Guard") that checks every page you open and blocks high-risk ones with a warning modal.
+
+![Phish Guard blocking a high-risk page](docs/screenshots/phish-warning.png)
 
 ```
 ml/            feature_extraction.py  train.py  evaluate.py  retrain_pipeline.py
