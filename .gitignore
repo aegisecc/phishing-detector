@@ -1,0 +1,18 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+# secrets: API key hashes, model signing key, feedback DB
+instance/
+.env
+# large / regenerable data
+data/phishtank_raw/
+data/processed/
+data/*.log
+# trained models (signed with the local key, not portable)
+ml/models/
+retraining_log.json
+*.tmp
+*.part
+node_modules/
+scripts/out/

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Phish Guard settings</title>
+  <link rel="stylesheet" href="ui.css">
+</head>
+<body class="options">
+  <h1>Phish Guard settings</h1>
+  <form id="form" novalidate>
+    <label><input id="enabled" type="checkbox"> Protection enabled</label>
+
+    <label for="apiUrl">API endpoint</label>
+    <input id="apiUrl" type="url" required spellcheck="false" autocomplete="off">
+    <small class="muted">Must be https:// unless the API runs on this computer.</small>
+
+    <label for="apiKey">API key</label>
+    <input id="apiKey" type="password" spellcheck="false" autocomplete="off" placeholder="pd_...">
+    <small class="muted">Printed by <code>python -m api.app</code> on first start, or create one with <code>python -m api.auth create</code>.</small>
+
+    <fieldset>
+      <legend>Sensitivity</legend>
+      <label for="thresholdHigh">Block (red warning) at <output id="highOut"></output></label>
+      <input id="thresholdHigh" type="range" min="0.4" max="0.95" step="0.05">
+      <label for="thresholdMedium">Caution (yellow) at <output id="medOut"></output></label>
+      <input id="thresholdMedium" type="range" min="0.1" max="0.6" step="0.05">
+    </fieldset>
+
+    <label for="allowlist">Trusted domains (one per line, subdomains included)</label>
+    <textarea id="allowlist" rows="6" spellcheck="false"></textarea>
+
+    <div class="row">
+      <button type="submit">Save</button>
+      <button id="test" type="button" class="subtle">Test connection</button>
+      <button id="clear" type="button" class="subtle">Clear result cache</button>
+    </div>
+    <p id="msg" role="status"></p>
+  </form>
+
+  <h2>Warning log</h2>
+  <p class="muted">High-risk warnings you acted on (stored only in this browser).</p>
+  <table>
+    <thead><tr><th>Time</th><th>Host</th><th>Risk</th><th>Action</th></tr></thead>
+    <tbody id="log"></tbody>
+  </table>
+  <script type="module" src="options.js"></script>
+</body>
+</html>

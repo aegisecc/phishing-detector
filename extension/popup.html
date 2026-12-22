@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Phish Guard</title>
+  <link rel="stylesheet" href="ui.css">
+</head>
+<body class="popup">
+  <header>
+    <span id="dot" class="dot grey" aria-hidden="true"></span>
+    <div>
+      <div id="host" class="host">-</div>
+      <div id="status" class="muted">Checking...</div>
+    </div>
+    <div id="score" class="score"></div>
+  </header>
+  <section id="details" hidden>
+    <p id="recommendation"></p>
+    <h2>Risk factors</h2>
+    <ul id="factors"></ul>
+  </section>
+  <p id="error" class="error" hidden></p>
+  <div class="row">
+    <button id="recheck" type="button">Re-check</button>
+    <button id="trust" type="button">Trust this site</button>
+  </div>
+  <div class="row">
+    <button id="report-phish" type="button" class="subtle">Report phishing</button>
+    <button id="report-safe" type="button" class="subtle">Report as safe</button>
+  </div>
+  <p id="toast" class="muted" role="status"></p>
+  <footer><a id="options" href="#">Settings</a></footer>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

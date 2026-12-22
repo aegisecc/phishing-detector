@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Plain-http phishing pages must be fetchable for content analysis (GET only, guarded by
+     NetSafe: public addresses only, no cookies, 512 KB cap). Only system CAs are trusted;
+     user-installed CAs are not, so a rogue profile cannot fake certificate checks. -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>

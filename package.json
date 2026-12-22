@@ -1,0 +1,11 @@
+{
+  "name": "phish-guard-e2e",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "smoke": "node scripts/extension-smoke.mjs"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.66.0"
+  }
+}
