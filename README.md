@@ -163,3 +163,7 @@ The modal cannot be dismissed by clicking outside it or pressing Escape. Results
 python scripts/export_mobile.py             # after (re)training: refresh model + parity vectors
 cd android && ./gradlew testDebugUnitTest assembleDebug
 ```
+
+---
+
+© 2026 Rafaiel Basem. All rights reserved. PhishGuard™ is a trademark of Rafaiel Basem. This code is published for viewing only. See [LICENSE](LICENSE).

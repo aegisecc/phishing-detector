@@ -7,5 +7,7 @@
   },
   "devDependencies": {
     "playwright-core": "^1.66.0"
-  }
+  },
+  "license": "UNLICENSED",
+  "author": "Rafaiel Basem"
 }
