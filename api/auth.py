@@ -16,6 +16,7 @@ import datetime as dt
 import hashlib
 import hmac
 import json
+import logging
 import os
 import secrets
 from functools import wraps
@@ -24,6 +25,8 @@ from pathlib import Path
 from flask import g, jsonify, request
 
 import config
+
+log = logging.getLogger(__name__)
 
 
 def _keys_file() -> Path:
@@ -105,6 +108,7 @@ def require_api_key(fn):
 
         name = identify(bearer_token(), current_app.config["API_KEY_HASHES"]())
         if not name:
+            log.warning("rejected API key from %s on %s", request.remote_addr, request.path)
             resp = jsonify(error="unauthorized")
             resp.status_code = 401
             resp.headers["WWW-Authenticate"] = 'Bearer realm="phish-detector"'
@@ -116,10 +120,16 @@ def require_api_key(fn):
 
 
 def rate_limit_key() -> str:
-    """Rate-limit per API key when present (hash, never the raw key), else per IP."""
-    token = bearer_token()
-    if token:
-        return "k:" + _hash(token)[:16]
+    """Rate-limit per *valid* API key, else per IP.
+
+    An unknown token must not get its own bucket, or sending a new random token with every
+    request would sidestep the limit.
+    """
+    from flask import current_app
+
+    name = identify(bearer_token(), current_app.config["API_KEY_HASHES"]())
+    if name:
+        return "k:" + name
     return "ip:" + (request.remote_addr or "unknown")
 
 

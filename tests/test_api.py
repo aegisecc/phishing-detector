@@ -148,3 +148,12 @@ def test_env_keys(monkeypatch, make_client):
     monkeypatch.setenv("PHISH_API_KEYS", "envkey_1234567890")
     c = make_client()
     assert c.get("/model/info", headers=H("envkey_1234567890")).status_code == 200
+
+
+def test_rotating_fake_keys_does_not_dodge_rate_limit(make_client, monkeypatch, caplog):
+    monkeypatch.setattr(config, "API_RATE_LIMIT", "3 per minute")
+    c = make_client(rate_limits=True)
+    with caplog.at_level("WARNING"):
+        codes = [c.get("/model/info", headers=H(f"random-{i}")).status_code for i in range(5)]
+    assert codes == [401, 401, 401, 429, 429]
+    assert "rejected API key" in caplog.text and "random-0" not in caplog.text
