@@ -49,10 +49,13 @@ try {
     const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
     return (await chrome.storage.session.get(`tab:${tab.id}`))[`tab:${tab.id}`];
   });
-  const waitDone = async () => {
+  // Wait for the state of *this* page: after a navigation the previous page's
+  // finished state is still stored until the new analysis writes over it.
+  const waitDone = async (url) => {
     for (let i = 0; i < 60; i++) {
       const st = await tabState();
-      if (st && ["done", "error"].includes(st.status) && (st.status !== "done" || st.level !== "high" || st.warned)) return st;
+      if (st && st.url === url && ["done", "error"].includes(st.status) &&
+          (st.status !== "done" || st.level !== "high" || st.warned)) return st;
       await page.waitForTimeout(250);
     }
     return tabState();
@@ -60,7 +63,7 @@ try {
 
   // 1) high-risk page -> red, modal shown, survives the page trying to remove it
   await page.goto(PHISH);
-  let st = await waitDone();
+  let st = await waitDone(PHISH);
   check(st?.status === "done", `phish analysed (status=${st?.status} ${st?.error || ""})`);
   check(st?.level === "high", `phish scored high (${st?.result?.risk_score})`);
   check(st?.result && !JSON.stringify(st.result).includes("8812731"), "query secret not stored");
@@ -92,7 +95,7 @@ try {
 
   // 3) legit page -> green, no modal
   await page.goto(LEGIT);
-  st = await waitDone();
+  st = await waitDone(LEGIT);
   check(st?.level === "low", `legit scored low (${st?.result?.risk_score}, ${st?.error || ""})`);
   check(await page.locator("phish-guard-warning").count() === 0, "no modal on legit page");
 
